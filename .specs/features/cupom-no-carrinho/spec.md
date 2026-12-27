@@ -12,10 +12,10 @@ O colecionador ainda não consegue usar um cupom no carrinho. Ele precisa ver o 
 
 ## Out of Scope
 
-| Feature | Reason |
-| --- | --- |
-| Mais de 1 cupom aplicado ao mesmo tempo | A regra do pedido limita o carrinho a 1 cupom |
-| Desconto sobre a taxa de rede | A regra do pedido exclui a taxa de rede |
+| Feature                                               | Reason                                                                  |
+| ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| Mais de 1 cupom aplicado ao mesmo tempo               | A regra do pedido limita o carrinho a 1 cupom                           |
+| Desconto sobre a taxa de rede                         | A regra do pedido exclui a taxa de rede                                 |
 | Cupom na cotação desatualizada, no pedido e no recibo | Pertence ao contexto Pagamento e pedidos; o pedido trata só do Carrinho |
 
 ---
@@ -24,11 +24,11 @@ O colecionador ainda não consegue usar um cupom no carrinho. Ele precisa ver o 
 
 As três linhas saem da regra do pedido. A pergunta Q10 confirma se falta alguma.
 
-| # | Must never | Criterion |
-| --- | --- | --- |
-| N1 | Um cupom recusado muda o resumo de valores | CUPOM-06 |
-| N2 | Um cupom recusado muda os itens do carrinho | CUPOM-07 |
-| N3 | A taxa de rede recebe desconto | CUPOM-03 |
+| #   | Must never                                  | Criterion |
+| --- | ------------------------------------------- | --------- |
+| N1  | Um cupom recusado muda o resumo de valores  | CUPOM-06  |
+| N2  | Um cupom recusado muda os itens do carrinho | CUPOM-07  |
+| N3  | A taxa de rede recebe desconto              | CUPOM-03  |
 
 ## External behavior
 
@@ -38,19 +38,19 @@ None - nenhum terceiro é chamado: a API é o backend simulado do próprio repos
 
 Nenhuma linha abaixo foi decidida. "Chosen default" é só a recomendação de cada pergunta e não virou critério.
 
-| Assumption / decision | Chosen default | Rationale | Confirmed? |
-| --- | --- | --- | --- |
-| Q1. O carrinho ainda não existe: `/cart` é um placeholder e `src/modules/cart` está vazio. Esta feature inclui o carrinho básico (itens e resumo de valores) ou espera outra feature? | Esperar: o carrinho básico é outra feature, feita antes | Sem itens e resumo de valores, nenhum cenário pode ser executado; juntar os dois aumenta muito o escopo | n |
-| Q2. Já há um cupom aplicado e o colecionador aplica outro, válido. O novo substitui o atual ou é recusado? | Recusar até ele remover o atual | O pedido só diz "1 cupom"; recusar evita trocar o desconto sem o colecionador perceber | n |
-| Q3. O código não existe (cupom inválido). O aviso é diferente do aviso de cupom expirado? | Sim, um aviso próprio de cupom inválido | O glossário separa os dois motivos e a API tem `COUPON_INVALID` e `COUPON_EXPIRED`; os cenários só cobrem o expirado. CUPOM-06 e CUPOM-07 já valem para os dois | n |
-| Q4. O cupom expira depois de aplicado, com o carrinho aberto. O que acontece? | Remover o desconto e avisar que o cupom está expirado | Manter o desconto mostraria um total que a API não aceita mais ao fechar o pedido | n |
-| Q5. Até que instante vale um cupom que "expirou em 01/03/2026"? | Já está expirado a partir de 01/03/2026 00:00 UTC | O cenário não diz se o dia 01/03 ainda vale; os contratos usam datas em UTC | n |
-| Q6. O visitante (sem sessão) também pode aplicar cupom? Se puder, o cupom continua no carrinho após o login? | Sim para os dois | O pedido só cita o colecionador, que em `docs/DOMINIOS.md` é o usuário autenticado; o visitante também monta carrinho | n |
-| Q7. O cupom aplicado continua após recarregar a página? | Sim | `ARCHITECTURE.md` (planejado) diz que o cupom é parte do carrinho, e o enunciado mantém o carrinho após refresh | n |
-| Q8. Como tratar o texto digitado: " pda10 " vale como "PDA10"? E o campo vazio? E um carrinho sem itens? | Ignorar espaços nas pontas e maiúsculas/minúsculas; não permitir aplicar com campo vazio nem com carrinho sem itens | Nenhum cenário cobre essas entradas | n |
-| Q9. A API falha ou não responde ao aplicar ou remover. O que o colecionador vê? | O carrinho fica como estava, com aviso de falha e opção de tentar de novo | Uma falha de rede não é uma recusa do cupom, então a regra do pedido não a cobre | n |
-| Q10. O que mais nunca pode acontecer, além de N1 a N3? | Nada além de N1 a N3 | As três linhas vêm da sua regra; só você sabe se há outro dano a evitar | n |
-| Q11. Qual é o texto do aviso e em que idioma? Há um frame do Figma do carrinho a seguir? | "Este cupom está expirado."; exportar o frame do carrinho para `captures/` antes do design | A tela atual está em inglês ("Your cart"); o enunciado aponta para o Figma, mas nenhuma captura veio com o pedido | n |
+| Assumption / decision                                                                                                                                                                 | Chosen default                                                                                                      | Rationale                                                                                                                                                       | Confirmed? |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| Q1. O carrinho ainda não existe: `/cart` é um placeholder e `src/modules/cart` está vazio. Esta feature inclui o carrinho básico (itens e resumo de valores) ou espera outra feature? | Esperar: o carrinho básico é outra feature, feita antes                                                             | Sem itens e resumo de valores, nenhum cenário pode ser executado; juntar os dois aumenta muito o escopo                                                         | n          |
+| Q2. Já há um cupom aplicado e o colecionador aplica outro, válido. O novo substitui o atual ou é recusado?                                                                            | Recusar até ele remover o atual                                                                                     | O pedido só diz "1 cupom"; recusar evita trocar o desconto sem o colecionador perceber                                                                          | n          |
+| Q3. O código não existe (cupom inválido). O aviso é diferente do aviso de cupom expirado?                                                                                             | Sim, um aviso próprio de cupom inválido                                                                             | O glossário separa os dois motivos e a API tem `COUPON_INVALID` e `COUPON_EXPIRED`; os cenários só cobrem o expirado. CUPOM-06 e CUPOM-07 já valem para os dois | n          |
+| Q4. O cupom expira depois de aplicado, com o carrinho aberto. O que acontece?                                                                                                         | Remover o desconto e avisar que o cupom está expirado                                                               | Manter o desconto mostraria um total que a API não aceita mais ao fechar o pedido                                                                               | n          |
+| Q5. Até que instante vale um cupom que "expirou em 01/03/2026"?                                                                                                                       | Já está expirado a partir de 01/03/2026 00:00 UTC                                                                   | O cenário não diz se o dia 01/03 ainda vale; os contratos usam datas em UTC                                                                                     | n          |
+| Q6. O visitante (sem sessão) também pode aplicar cupom? Se puder, o cupom continua no carrinho após o login?                                                                          | Sim para os dois                                                                                                    | O pedido só cita o colecionador, que em `docs/DOMINIOS.md` é o usuário autenticado; o visitante também monta carrinho                                           | n          |
+| Q7. O cupom aplicado continua após recarregar a página?                                                                                                                               | Sim                                                                                                                 | `ARCHITECTURE.md` (planejado) diz que o cupom é parte do carrinho, e o enunciado mantém o carrinho após refresh                                                 | n          |
+| Q8. Como tratar o texto digitado: " pda10 " vale como "PDA10"? E o campo vazio? E um carrinho sem itens?                                                                              | Ignorar espaços nas pontas e maiúsculas/minúsculas; não permitir aplicar com campo vazio nem com carrinho sem itens | Nenhum cenário cobre essas entradas                                                                                                                             | n          |
+| Q9. A API falha ou não responde ao aplicar ou remover. O que o colecionador vê?                                                                                                       | O carrinho fica como estava, com aviso de falha e opção de tentar de novo                                           | Uma falha de rede não é uma recusa do cupom, então a regra do pedido não a cobre                                                                                | n          |
+| Q10. O que mais nunca pode acontecer, além de N1 a N3?                                                                                                                                | Nada além de N1 a N3                                                                                                | As três linhas vêm da sua regra; só você sabe se há outro dano a evitar                                                                                         | n          |
+| Q11. Qual é o texto do aviso e em que idioma? Há um frame do Figma do carrinho a seguir?                                                                                              | "Este cupom está expirado."; exportar o frame do carrinho para `captures/` antes do design                          | A tela atual está em inglês ("Your cart"); o enunciado aponta para o Figma, mas nenhuma captura veio com o pedido                                               | n          |
 
 **Open questions:** Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10 e Q11 - todas esperam resposta antes da aprovação. Q1 bloqueia o início do trabalho.
 

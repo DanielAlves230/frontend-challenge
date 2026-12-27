@@ -27,8 +27,8 @@ Motivação e dependências externas: ver `proposal.md`. O que restringe a solu�
 
 Os componentes do carrinho recebem um `Quote`, com o tipo vindo de `@/contracts`. A rota obtém a cotação em `pricing` e a repassa.
 
-- *Alternativa: `cart` chamar `POST /quotes`.* Descartada: duplicaria a responsabilidade de `pricing`.
-- *Alternativa: `cart` importar `pricing`.* Descartada: o lint proíbe e criaria um ciclo.
+- _Alternativa: `cart` chamar `POST /quotes`._ Descartada: duplicaria a responsabilidade de `pricing`.
+- _Alternativa: `cart` importar `pricing`._ Descartada: o lint proíbe e criaria um ciclo.
 
 ### 2. O carrinho avisa que o cupom mudou, e quem o usa atualiza a cotação
 
@@ -65,8 +65,8 @@ O nome é `QuoteValues` porque `docs/GUIDELINES.md` pede `Quote`, não `Summary`
 
 `coupon.test.ts` substitui `apiRequest` por um dublê, executa as mutations com um `QueryClient` e renderiza os componentes de apresentação com `react-dom/server`. As cotações do teste trazem os valores dos cenários já prontos, como a API os devolveria.
 
-- *Alternativa: usar `src/mock-server`.* Descartada: o lint proíbe que `cart` o importe.
-- *Alternativa: instalar uma biblioteca de teste de DOM.* Descartada: exigiria pacote novo e mudança fora da pasta.
+- _Alternativa: usar `src/mock-server`._ Descartada: o lint proíbe que `cart` o importe.
+- _Alternativa: instalar uma biblioteca de teste de DOM._ Descartada: exigiria pacote novo e mudança fora da pasta.
 
 ## Risks / Trade-offs
 

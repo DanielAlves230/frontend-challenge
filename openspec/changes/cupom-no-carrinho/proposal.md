@@ -33,12 +33,12 @@ Nenhuma.
 
 **Dependências fora desta change.** Nada disto existe hoje, e nada disto é tarefa daqui:
 
-| Onde | O que falta | Necessário para |
-| --- | --- | --- |
-| `src/contracts/` | Schemas de `Cart` e `Quote` e o path `/cart/coupon`. O formato de `Cart` também não está definido em `rest.md` | Começar a implementação: sem eles o módulo não compila |
-| `src/mock-server/` | Endpoints de cupom e de cotação, com os cupons `PDA10` e `VERAO25` e o cálculo do desconto | Usar o cupom no app |
-| `src/modules/pricing/` | Buscar a cotação e buscá-la de novo quando o cupom muda | Usar o cupom no app |
-| `src/routes/cart.tsx` | Trocar o placeholder pela tela que junta cotação e carrinho | O colecionador ver o cupom |
+| Onde                   | O que falta                                                                                                    | Necessário para                                        |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `src/contracts/`       | Schemas de `Cart` e `Quote` e o path `/cart/coupon`. O formato de `Cart` também não está definido em `rest.md` | Começar a implementação: sem eles o módulo não compila |
+| `src/mock-server/`     | Endpoints de cupom e de cotação, com os cupons `PDA10` e `VERAO25` e o cálculo do desconto                     | Usar o cupom no app                                    |
+| `src/modules/pricing/` | Buscar a cotação e buscá-la de novo quando o cupom muda                                                        | Usar o cupom no app                                    |
+| `src/routes/cart.tsx`  | Trocar o placeholder pela tela que junta cotação e carrinho                                                    | O colecionador ver o cupom                             |
 
 Ao fim desta change, o módulo fica pronto e testado contra respostas no formato do contrato. O cupom só aparece para o colecionador quando as quatro dependências existirem.
 
