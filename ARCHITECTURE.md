@@ -34,7 +34,7 @@ O cliente valida toda resposta na entrada (`apiRequest(schema, …)`), e o mock 
 - No login, o servidor faz o merge do carrinho de visitante de forma atômica, respeitando disponibilidade e `maxPerOrder`, e o cliente descarta o token.
 - O cupom é parte do carrinho (`PUT/DELETE /cart/coupon`), validado pelo servidor (`COUPON_INVALID`/`COUPON_EXPIRED`).
 - Subtotal, desconto, taxa e total vêm sempre da cotação (`POST /quotes`). O cliente não recalcula total; só formata. `EthAmount` é usado para exibir subtotais de linha e diferenças.
-- `nft.updated` invalida carrinho e cotação e anuncia a mudança (aria-live). O checkout compara a cotação aceita com a atual (`diffQuote`) e exige nova confirmação quando algo mudou.
+- **[implementado]** `nft.updated` invalida a cotação. O checkout compara a cotação revisada com a atual (`diffQuote`), anuncia a mudança (aria-live) e exige nova confirmação quando algo mudou. A garantia final é da API: `POST /orders` responde `409 QUOTE_STALE` ([ADR](docs/adr/0001-exigir-nova-confirmacao-quando-cotacao-muda.md)).
 
 ## Estratégia de cache, retries e sincronização **[implementado]**
 
@@ -128,7 +128,7 @@ Linha de base do scaffold (Lighthouse 12.6.1, 3 runs, mediana): [`reports/lighth
 | Detalhe (galeria, edições)                                                  | 🟡 parcial (quantidade, favoritos e compra pendentes) |
 | Identidade (cadastro, login, logout, expiração)                             | ⏳                                                    |
 | Favoritos (otimista + rollback)                                             | ⏳                                                    |
-| Carrinho + cotação + cupom                                                  | ⏳                                                    |
+| Carrinho + cotação + cupom                                                  | 🟡 parcial (só cotação)                               |
 | Carteiras + perfil                                                          | ⏳                                                    |
-| Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | ⏳                                                    |
+| Checkout + pedidos (idempotência, pendente/confirmado/recusado)             | 🟡 parcial (reconfirmação e envio até pendente)       |
 | Fidelidade ao Figma, regressão visual, ajustes de performance               | ⏳                                                    |

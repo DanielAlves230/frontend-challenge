@@ -2,6 +2,11 @@ import { test as base, expect, type Page } from '@playwright/test'
 
 type EditionPatch = { id: string; price?: string; available?: number }
 type PublishedEvent = { id: string; type: string; version: number }
+type AcceptedOrder = {
+  id: string
+  status: string
+  quote: { total: string; lines: Array<{ nftId: string; quantity: number; unitPrice: string }> }
+}
 
 /**
  * Drives the simulated backend the same way the demo devtools panel does:
@@ -33,11 +38,28 @@ export class MockControl {
     await this.page.goto(`${path}${separator}scenario=${scenario}`)
   }
 
+  /** Call before `open`: the page starts with the session of the `checkout*` scenarios. */
+  async signIn() {
+    await this.page.addInitScript(() =>
+      window.localStorage.setItem('nft.session-token', 'demo-session-ada'),
+    )
+  }
+
   async updateNft(nftId: string, editions: Array<EditionPatch>) {
     const { event } = await this.call<{ event: PublishedEvent }>('PATCH', `/nfts/${nftId}`, {
       editions,
     })
     return event
+  }
+
+  /** Same change, but nft.updated is never published: the open screen is not told. */
+  async updateNftSilently(nftId: string, editions: Array<EditionPatch>) {
+    await this.call('PATCH', `/nfts/${nftId}`, { editions, notify: false })
+  }
+
+  /** Orders the simulated backend accepted. */
+  async orders() {
+    return (await this.call<{ orders: Array<AcceptedOrder> }>('GET', '/state')).orders
   }
 
   async replayEvent(eventId: string) {

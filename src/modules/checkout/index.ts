@@ -5,6 +5,7 @@
  * submission, pending/confirmed/rejected recovery and the Receipt snapshot.
  * Reacts to `order.updated`.
  *
- * Scaffold status: interface reserved; implemented in the checkout slice.
+ * Status: order submission with the confirmed quote. The rest lands with the
+ * checkout slice.
  */
-export {}
+export { useSubmitOrder } from './submit-order/use-submit-order'
