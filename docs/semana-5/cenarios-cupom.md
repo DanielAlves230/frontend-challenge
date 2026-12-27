@@ -30,8 +30,8 @@ Cenário: remover o cupom devolve o total sem desconto
   Então o resumo de valores mostra desconto 0.00 ETH e total 1.01 ETH
 ```
 
-| Cenário          | De onde vem no enunciado                                                                                                   |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Cupom válido     | "Aplicar e remover cupom" e "Exibir subtotal, desconto, taxa de rede e total coerentes com a resposta da API" (§3, Carrinho) |
-| Cupom expirado   | "com tratamento de código inválido ou expirado" (§3, Carrinho)                                                             |
-| Remover o cupom  | "Aplicar e remover cupom" (§3, Carrinho)                                                                                   |
+| Cenário         | De onde vem no enunciado                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Cupom válido    | "Aplicar e remover cupom" e "Exibir subtotal, desconto, taxa de rede e total coerentes com a resposta da API" (§3, Carrinho) |
+| Cupom expirado  | "com tratamento de código inválido ou expirado" (§3, Carrinho)                                                               |
+| Remover o cupom | "Aplicar e remover cupom" (§3, Carrinho)                                                                                     |
