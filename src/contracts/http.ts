@@ -17,6 +17,10 @@ export const apiPaths = {
   nfts: '/nfts',
   nftHighlights: '/nfts/highlights',
   nft: '/nfts/:nftId',
+  // pricing
+  quotes: '/quotes',
+  // checkout
+  orders: '/orders',
 } as const
 
 export type ApiPath = (typeof apiPaths)[keyof typeof apiPaths]

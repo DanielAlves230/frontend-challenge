@@ -4,7 +4,9 @@ import type { StorageAdapter } from './db/storage'
 import { createNetworkConditions, createRoute } from './network/network'
 import { createRealtimeHub, type RealtimeHub } from './realtime/hub'
 import { catalogHandlers } from './resources/catalog/handlers'
+import { checkoutHandlers } from './resources/checkout/handlers'
 import { findSession, identityHandlers } from './resources/identity/handlers'
+import { pricingHandlers } from './resources/pricing/handlers'
 
 /**
  * Wires the simulated backend: one db, one set of network conditions, one
@@ -38,6 +40,8 @@ export function createMockRuntime({ storage }: { storage: StorageAdapter }) {
       ...controlHandlers(runtime),
       ...identityHandlers(runtime),
       ...catalogHandlers(runtime),
+      ...pricingHandlers(runtime),
+      ...checkoutHandlers(runtime),
       hub.handler,
     ],
   }

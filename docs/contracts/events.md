@@ -48,8 +48,9 @@ data: {
 Efeitos:
 
 - **catálogo** [implementado]: corrige listas, destaques e detalhe;
-- **carrinho** [planejado]: invalida carrinho e cotação e anuncia a mudança;
-- **checkout** [planejado]: a cotação aceita fica desatualizada e exige reconfirmação.
+- **carrinho** [planejado]: invalida o carrinho e anuncia a mudança;
+- **cotação** [implementado]: invalida a cotação que contém o NFT;
+- **checkout** [implementado]: a cotação revisada fica desatualizada, a mudança é mostrada e anunciada, e o envio exige reconfirmação.
 
 ## `order.updated` ⏳
 

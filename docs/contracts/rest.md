@@ -96,7 +96,7 @@ ImageRef   = { src, alt, width, height }
 
 Visitante: header `X-Guest-Cart` com o token devolvido na primeira mutação.
 
-## Cotação ⏳
+## Cotação ✅
 
 `POST /quotes` com `{}` (usa o carrinho atual) responde `200 Quote`:
 
@@ -107,7 +107,16 @@ Quote = { id, version, lines: { lineId, nftId, editionId, quantity, unitPrice, l
           expiresAt }
 ```
 
+Implementado, com estas regras no mock:
+
+- Cada colecionador tem uma cotação aberta. `version` só sobe quando os termos mudam (itens, preços, disponibilidade, cupom, desconto ou taxa).
+- Cupom vencido sai da cotação (`couponCode: null`, desconto `0`) e gera um `coupon-expired` por linha.
+- `price-changed` ainda não é emitido: o cliente compara as cotações (`diffQuote`).
+- `expiresAt` é informativo: o prazo sozinho não torna a cotação desatualizada.
+
 ## Pedidos ⏳
+
+`POST /orders` está parcial: exige a `Idempotency-Key` e recebe só `{ quoteId, quoteVersion }`. `walletId`, `network` e `collector` entram com a fatia de carteiras. `receipt` é sempre `null`, porque o pedido só chega a `pending`.
 
 | Método | Path               | Requisição                                                                          | Resposta                                                                                                                |
 | ------ | ------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |

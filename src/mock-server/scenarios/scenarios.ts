@@ -37,6 +37,30 @@ export type Scenario = {
 const DEFAULT_SEED = 20_261_014
 const realistic: LatencyProfile = { kind: 'range', minMs: 60, maxMs: 180 }
 
+/** A collector with a live session and `quantity` units of nft-001, at 0.50 ETH, in the cart. */
+function prepareCheckout(
+  state: MockState,
+  { quantity, available }: { quantity: number; available: number },
+) {
+  const userId = 'user-001'
+  const token = 'demo-session-ada'
+  state.users[userId] = {
+    id: userId,
+    name: 'Ada Collector',
+    email: 'ada@example.com',
+    avatar: null,
+  }
+  state.sessions[token] = { token, userId, expiresAt: '2099-01-01T00:00:00.000Z' }
+
+  const edition = state.nfts['nft-001']!.editions[0]!
+  edition.price = '0.5'
+  edition.available = available
+  state.carts[userId] = {
+    lines: [{ id: 'line-001', nftId: 'nft-001', editionId: edition.id, quantity }],
+    couponCode: null,
+  }
+}
+
 /**
  * Deterministic, named scenarios. Select with `?scenario=<id>` (resets the
  * state), the demo devtools panel, or POST /__mock/reset. More scenarios
@@ -138,6 +162,24 @@ export const SCENARIOS: ReadonlyArray<Scenario> = [
     seed: DEFAULT_SEED,
     latency: realistic,
     faults: [{ id: 'offline', path: '*', effect: { kind: 'network-error' } }],
+  },
+  {
+    id: 'checkout',
+    label: 'Checkout',
+    description: 'Collector with 2 units at 0.50 ETH in the cart (total 1.01 ETH).',
+    seed: DEFAULT_SEED,
+    latency: realistic,
+    faults: [],
+    prepare: (state) => prepareCheckout(state, { quantity: 2, available: 10 }),
+  },
+  {
+    id: 'checkout-last-unit',
+    label: 'Checkout: last unit',
+    description: 'Collector with the last available unit, at 0.50 ETH, in the cart.',
+    seed: DEFAULT_SEED,
+    latency: realistic,
+    faults: [],
+    prepare: (state) => prepareCheckout(state, { quantity: 1, available: 1 }),
   },
 ]
 

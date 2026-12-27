@@ -75,24 +75,29 @@ O MSW intercepta REST (`/api/v1/*`) e o Socket.IO (path `/realtime/`, só WebSoc
 - No botão **Mocks** (canto inferior esquerdo, presente também no build publicado).
 - Via HTTP: `POST /__mock/reset` com `{ "scenario": "<id>" }`.
 
-| Cenário            | Comportamento                                                                         |
-| ------------------ | ------------------------------------------------------------------------------------- |
-| `default`          | Catálogo completo (64 NFTs, 8 categorias), latência 60–180 ms                         |
-| `empty-catalog`    | Nenhum NFT: estados vazios                                                            |
-| `slow-network`     | Toda chamada leva 2,5 s: skeletons visíveis                                           |
-| `variable-latency` | Latência determinística (seed) entre 100 ms e 2 s                                     |
-| `out-of-order`     | Listagens alternam 1,5 s / 150 ms: respostas antigas chegam depois                    |
-| `flaky-catalog`    | 3 primeiras listagens falham com 503 (retry automático → erro → "Try again" recupera) |
-| `server-errors`    | Catálogo sempre responde 500                                                          |
-| `offline`          | Toda requisição de API falha na rede                                                  |
+| Cenário              | Comportamento                                                                         |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| `default`            | Catálogo completo (64 NFTs, 8 categorias), latência 60–180 ms                         |
+| `empty-catalog`      | Nenhum NFT: estados vazios                                                            |
+| `slow-network`       | Toda chamada leva 2,5 s: skeletons visíveis                                           |
+| `variable-latency`   | Latência determinística (seed) entre 100 ms e 2 s                                     |
+| `out-of-order`       | Listagens alternam 1,5 s / 150 ms: respostas antigas chegam depois                    |
+| `flaky-catalog`      | 3 primeiras listagens falham com 503 (retry automático → erro → "Try again" recupera) |
+| `server-errors`      | Catálogo sempre responde 500                                                          |
+| `offline`            | Toda requisição de API falha na rede                                                  |
+| `checkout`           | Colecionador com 2 unidades de `nft-001` a 0.50 ETH no carrinho (total 1.01 ETH)      |
+| `checkout-last-unit` | Colecionador com a última unidade de `nft-001`, a 0.50 ETH, no carrinho               |
 
-Cenários de sessão expirada, cupom, preço alterado no checkout, timeout de pedido e pagamento recusado entram com as fatias correspondentes.
+Enquanto não há login, os cenários `checkout*` exigem gravar a sessão no console do navegador: `localStorage.setItem('nft.session-token', 'demo-session-ada')`. Depois, abra `/checkout?scenario=checkout`.
+
+Cenários de sessão expirada, cupom, timeout de pedido e pagamento recusado entram com as fatias correspondentes.
 
 **Disparar eventos do "servidor"** (painel Mocks ou HTTP):
 
 | Endpoint                                                                                                     | Efeito                                                                             |
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
 | `PATCH /__mock/nfts/:nftId` `{ "editions": [{ "id": "nft-001-standard", "price": "0.5", "available": 3 }] }` | Altera preço/estoque no banco simulado **e** emite `nft.updated`                   |
+| O mesmo `PATCH` com `"notify": false`                                                                        | Altera só o banco simulado, sem evento: a tela aberta não é avisada                |
 | `POST /__mock/realtime/replay` `{ "eventId": "evt-000001" }`                                                 | Reenvia um evento (duplicado/antigo)                                               |
 | `POST /__mock/realtime/drop`                                                                                 | Derruba os sockets do lado do servidor (o cliente reconecta e reconcilia via REST) |
 | `GET /__mock/state`                                                                                          | Cenário ativo, conexões e eventos recentes                                         |

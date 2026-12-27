@@ -19,14 +19,19 @@ export function findSession(state: MockState, token: string | null, now = Date.n
   return user ? { status: 'active' as const, session, user } : { status: 'missing' as const }
 }
 
+/** The 401 for a request without a live session. */
+export function sessionError(status: 'missing' | 'expired') {
+  return status === 'expired'
+    ? apiError(401, 'SESSION_EXPIRED', 'Your session has expired')
+    : apiError(401, 'UNAUTHENTICATED', 'Not signed in')
+}
+
 /** Scaffold: session lookup only. Sign-up, login and logout land with the identity slice. */
 export function identityHandlers({ db, route }: MockRuntime) {
   return [
     route('GET', apiPaths.session, ({ request }) => {
       const result = db.read((state) => findSession(state, bearerToken(request)))
-      if (result.status === 'expired')
-        return apiError(401, 'SESSION_EXPIRED', 'Your session has expired')
-      if (result.status === 'missing') return apiError(401, 'UNAUTHENTICATED', 'Not signed in')
+      if (result.status !== 'active') return sessionError(result.status)
       return contractJson(sessionResponseSchema, {
         session: { user: result.user, expiresAt: result.session.expiresAt },
       })

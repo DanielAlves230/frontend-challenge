@@ -21,6 +21,8 @@ const nftPatchBody = z.object({
       }),
     )
     .min(1),
+  /** `false`: only REST reflects the change, as if the nft.updated event had been lost. */
+  notify: z.boolean().default(true),
 })
 const replayBody = z.object({ eventId: z.string().min(1) })
 
@@ -31,8 +33,9 @@ async function readJson(request: Request): Promise<unknown> {
 
 /**
  * Used by the demo devtools panel and by Playwright. Every action goes
- * through the same db + hub as the product API, so REST and Socket.IO always
- * reflect the same state. Control routes skip the scenario's network faults.
+ * through the same db + hub as the product API, so REST and Socket.IO reflect
+ * the same state (unless a lost event is simulated with `notify: false`).
+ * Control routes skip the scenario's network faults.
  */
 export function controlHandlers(runtime: MockRuntime) {
   const { db, hub } = runtime
@@ -47,6 +50,9 @@ export function controlHandlers(runtime: MockRuntime) {
         recentEvents: hub
           .recentEvents()
           .map(({ id, type, resource, version }) => ({ id, type, resource, version })),
+        orders: db.read(({ orders }) =>
+          orders.map(({ id, status, quote }) => ({ id, status, quote })),
+        ),
       }),
     ),
 
@@ -76,6 +82,7 @@ export function controlHandlers(runtime: MockRuntime) {
         ),
       )
       if (!update) return apiError(404, 'NOT_FOUND', `NFT ${params.nftId} not found`)
+      if (!body.data.notify) return HttpResponse.json({ event: null })
       const event = nftUpdatedEvent(db, update)
       hub.publish(event)
       return HttpResponse.json({ event })
