@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposta
+Aceita
 
 ## Contexto
 
@@ -12,7 +12,7 @@ Duas restrições vêm do dono do negócio: "Mudanças devem exigir nova confirm
 
 ## Decisão
 
-Um pedido só pode ser confirmado com a cotação que o colecionador revisou e aprovou. Se ela estiver desatualizada, o pedido não é enviado, os itens continuam no carrinho e o colecionador vê o que mudou. Para comprar, ele precisa confirmar uma nova cotação. A regra vale para qualquer mudança, inclusive queda de preço.
+Um pedido só pode ser enviado com a cotação que o colecionador revisou e aprovou. Se ela estiver desatualizada, o pedido não é enviado, os itens continuam no carrinho e o colecionador vê o que mudou. Para comprar, ele precisa confirmar uma nova cotação. A regra vale para qualquer mudança, inclusive queda de preço.
 
 ## Alternativas consideradas
 
@@ -32,5 +32,7 @@ Um pedido só pode ser confirmado com a cotação que o colecionador revisou e a
 - Há um passo a mais na compra, mesmo quando a mudança favorece o colecionador.
 - Se os valores mudarem várias vezes seguidas, ele terá de confirmar várias vezes. **[não sabemos]** Com que frequência isso acontece.
 - Ficamos impedidos de aceitar pequenas variações automaticamente. Permitir isso exigiria uma nova ADR.
+
+> Numeração: a atividade pede `0001`, e o repositório já tinha uma ADR 0001 de outro assunto. O slug diferencia as duas.
 
 Critérios e cenários: [spec](../exigir-nova-confirmacao-quando-cotacao-muda-spec.md)
